@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Nómina de Alumnos{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+        <h5 class="mb-0 fw-bold text-primary"><i class="fas fa-graduation-cap me-2"></i>Nómina de Alumnos</h5>
+        <a href="{% url 'alumno_create' %}" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i> Inscribir Alumno
+        </a>
+    </div>
+    
+    <div class="card-body p-0">
+        {% if alumnos %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Estudiante</th>
+                        <th class="text-center">Edad</th>
+                        <th class="text-center">Calificación Final</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for alumno in alumnos %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-circle bg-light text-secondary me-3" style="font-size: 0.8rem;">
+                                    {{ alumno.nombre|slice:":2"|upper }}
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">{{ alumno.nombre }}</div>
+                                    <small class="text-muted">ID: {{ alumno.pk|stringformat:"04d" }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center text-muted">{{ alumno.edad }} años</td>
+                        <td class="text-center">
+                            <span class="fw-bold {% if alumno.nota_final >= 6 %}text-dark{% else %}text-danger{% endif %}">
+                                {{ alumno.nota_final }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            {% if alumno.nota_final >= 6 %}
+                                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">Aprobado</span>
+                            {% else %}
+                                <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">Reprobado</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a href="{% url 'enviar_pdf' alumno.pk %}" class="btn btn-outline-secondary btn-sm" title="Enviar Reporte PDF">
+                                    <i class="fas fa-file-pdf"></i>
+                                </a>
+                                <a href="{% url 'alumno_update' alumno.pk %}" class="btn btn-outline-primary btn-sm" title="Editar Legajo">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'alumno_delete' alumno.pk %}" class="btn btn-outline-danger btn-sm" title="Dar de Baja">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <div class="mb-3">
+                <i class="fas fa-folder-open fa-3x text-muted opacity-50"></i>
+            </div>
+            <h5 class="text-muted">No hay alumnos registrados</h5>
+            <p class="text-muted small">Comience inscribiendo un nuevo alumno al sistema.</p>
+            <a href="{% url 'alumno_create' %}" class="btn btn-outline-primary mt-2">Crear primer registro</a>
+        </div>
+        {% endif %}
+    </div>
+    <div class="card-footer bg-light py-2">
+        <small class="text-muted">Total de registros: <strong>{{ alumnos|length }}</strong></small>
+    </div>
+</div>
+{% endblock %}

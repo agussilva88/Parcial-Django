@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Investigación Académica{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">Herramienta de Investigación</h2>
+            <p class="text-muted">Busque contenido académico externo (Wikipedia) y reciba el extracto por correo.</p>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <form method="get" class="row g-2 align-items-center">
+                    <div class="col-md-9">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-end-0 text-muted">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" name="q" class="form-control border-start-0" placeholder="Ej: Historia Argentina, Python, Física Cuántica..." value="{{ query|default:'' }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Buscar <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-2 text-end">
+                    <small class="text-muted">
+                        <i class="fas fa-envelope me-1"></i> Los resultados se enviarán a: <strong>{{ user.email }}</strong>
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        {% if results %}
+        <h5 class="fw-bold text-dark mb-3"><i class="fas fa-list-ul me-2"></i>Resultados Encontrados</h5>
+        <div class="list-group shadow-sm">
+            {% for item in results %}
+                <div class="list-group-item list-group-item-action p-4 border-start border-4 border-primary mb-2 rounded border-0 shadow-sm">
+                    <div class="d-flex w-100 justify-content-between mb-1">
+                        <h5 class="mb-1 text-primary fw-bold">{{ item.titulo }}</h5>
+                        <small class="text-muted"><i class="fab fa-wikipedia-w me-1"></i>Wikipedia</small>
+                    </div>
+                    <p class="mb-2 text-secondary">{{ item.snippet }}</p>
+                    
+                    <!-- SOLUCIÓN DEL ERROR AQUÍ -->
+                    <!-- Verifica si la URL ya empieza con http (absoluta) o es relativa -->
+                    <a href="{% if 'http' in item.url %}{{ item.url }}{% else %}https://es.wikipedia.org{{ item.url }}{% endif %}" target="_blank" class="btn btn-sm btn-outline-secondary mt-2">
+                        Leer artículo completo <i class="fas fa-external-link-alt ms-1"></i>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+        {% elif query %}
+        <div class="text-center py-5 opacity-50">
+            <div class="spinner-border text-primary mb-3" role="status"></div>
+            <p>Procesando solicitud de búsqueda...</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Gestión de Legajo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow border-0">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0 fw-bold text-primary">
+                    <i class="fas fa-user-edit me-2"></i>
+                    {% if object %}Editar Legajo Académico{% else %}Nueva Inscripción{% endif %}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Nombre Completo</label>
+                            {{ form.nombre }} <!-- Asegúrate que renderice con form-control -->
+                            {% if form.nombre.errors %}
+                                <div class="text-danger small mt-1">{{ form.nombre.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Edad</label>
+                            <div class="input-group">
+                                {{ form.edad }}
+                                <span class="input-group-text bg-light">Años</span>
+                            </div>
+                            {% if form.edad.errors %}
+                                <div class="text-danger small mt-1">{{ form.edad.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Calificación Final</label>
+                            <div class="input-group">
+                                {{ form.nota_final }}
+                                <span class="input-group-text bg-light">/ 10</span>
+                            </div>
+                            {% if form.nota_final.errors %}
+                                <div class="text-danger small mt-1">{{ form.nota_final.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mt-4 mb-0 d-flex align-items-center" role="alert">
+                        <i class="fas fa-info-circle text-info me-2"></i>
+                        <small class="text-muted">Al guardar, este registro estará disponible para generar reportes PDF.</small>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{% url 'alumno_list' %}" class="btn btn-light border">Cancelar</a>
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="fas fa-save me-1"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+Ignorar base de datos local
+
+db.sqlite3
+
+Ignorar entorno virtual (si tu carpeta se llama venv o env)
+
+venv/
+env/
+.venv/
+
+Ignorar archivos compilados de Python
+
+pycache/
+*.pyc
+
+Ignorar archivos de sistema
+
+.DS_Store

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow text-center">
+    <h1 class="display-4 fw-bold text-primary">Sistema de Gestión</h1>
+    <p class="fs-4">Bienvenido a EduManager.</p>
+    <hr class="my-4">
+    <p>Utiliza el menú para navegar o ingresa para ver tus opciones.</p>
+    {% if not user.is_authenticated %}
+        <a class="btn btn-primary btn-lg" href="{% url 'login' %}">Iniciar Sesión</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{% url 'registro' %}">Registrarse</a>
+    {% else %}
+        <a class="btn btn-success btn-lg" href="{% url 'dashboard' %}">Ir al Dashboard</a>
+    {% endif %}
+</div>
+{% endblock %}
